@@ -45,7 +45,7 @@ void print_sum(double sum, int key)
     char digits[12];
     int i = 0, digit;
     while (sum >= 1) {
-        /* The quotient fits into int: at most 500005000. */
+        /* Частное помещается в int. */
         digit = sum - (int)(sum / 10) * 10.0;
         digits[i] = '0' + digit;
         i++;
@@ -70,13 +70,13 @@ int main(void)
     setbuf(stdin, NULL);
 
     if (!read_line(home, 128) || !read_line(model, 128)) {
-        puts("Input error");
+        puts("Ошибка ввода");
         return 1;
     }
     l1 = read_number(255);
     n = read_number(100000);
     if (l1 <= 0 || n < 0) {
-        puts("Input error or L1 >= 256 KB");
+        puts("Ошибка ввода или L1 >= 256 КБ");
         return 1;
     }
     for (i = 1; i <= n; i++) {
@@ -85,7 +85,7 @@ int main(void)
         remainder = (remainder + i) % 256;
         data[i % DATA_SIZE] = (remainder + i) % 256;
     }
-    /* Access all 256 KB, even for small N. */
+    /* Заполнение оставшейся части массива. */
     for (i = n + 1; i <= DATA_SIZE; i++)
         data[i % DATA_SIZE] = i % 256;
     for (i = 0; i < DATA_SIZE; i++)
@@ -93,14 +93,17 @@ int main(void)
     for (i = 0; i < SIZE; i++)
         check += (memory[i] + 256) % 256;
 
+    puts("Сумма:");
     print_sum(sum, 0);
+    puts("Шифр домашнего процессора:");
     print_sum(sum, home[0]);
+    puts("Шифр текущего процессора:");
     print_sum(sum, model[0]);
     if (strcmp(home, model) == 0)
-        puts("CPU model matches");
+        puts("Модели процессоров совпадают");
     else
-        puts("CPU model differs");
-    puts("Memory checksum:");
+        puts("Модели процессоров различаются");
+    puts("Контрольная сумма памяти:");
     print_sum(check, 0);
     return 0;
 }
